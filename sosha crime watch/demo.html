@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soshanguve Community Crime Alert</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#f2f2f2; }
+
+header {
+    background:#b30000;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+
+.header-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+}
+
+header img{
+    height:50px;
+}
+
+nav a { color:white; margin:0 10px; text-decoration:none; font-size:14px; }
+
+.container { max-width:1100px; margin:auto; padding:15px; }
+.card { background:#fff; padding:15px; margin-bottom:15px; border-radius:8px; }
+
+.alert-high{border-left:6px solid red;}
+.alert-medium{border-left:6px solid orange;}
+.alert-low{border-left:6px solid green;}
+
+button{
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+    background:#b30000;
+    color:#fff;
+}
+
+.secondary{background:#555;}
+.small{font-size:12px;color:#666;}
+img{max-width:100%;border-radius:6px;margin-top:10px;}
+.blur{filter:blur(7px);cursor:pointer;}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:10px;
+}
+
+label{font-weight:bold;font-size:13px;}
+select,textarea,input{width:100%;margin-top:5px;padding:8px;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-wrap">
+    <img src="https://uploads.onecompiler.io/43v9q6euh/44d6rrd4h/ChatGPT%20Image%20Feb%2010,%202026,%2010_28_34%20AM.png" alt="Soshanguve Community Crime Alert Logo">
+    <div>
+      <h2 style="margin:0;">Soshanguve Community Crime Alert</h2>
+      <p style="margin:0;font-size:13px;">Anonymous • Section-Based • Privacy First</p>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#report">Report</a>
+    <a href="#emergency">Emergency</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#insights">Insights</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+<p class="small">You are reporting anonymously. No personal data or location is stored.</p>
+</div>
+
+<div class="card">
+<label>
+<input type="checkbox" id="ethics"> I confirm this platform is for awareness, not accusation.
+</label>
+</div>
+
+<div class="card" id="report">
+<h3>📝 Report an Incident</h3>
+
+<label>Block</label>
+<select id="section">
+
+  <optgroup label="Soshanguve North">
+    <option>A</option><option>B</option><option>C</option><option>D</option>
+    <option>E</option><option>F</option><option>G</option><option>H</option>
+    <option>J</option><option>K</option><option>L</option><option>M</option>
+    <option>N</option><option>P</option><option>Q</option><option>R</option>
+    <option>S</option>
+  </optgroup>
+
+  <optgroup label="Soshanguve South">
+    <option>T</option><option>U</option><option>V</option>
+    <option>W</option><option>X</option><option>Y</option><option>Z</option>
+  </optgroup>
+
+  <optgroup label="Soshanguve East">
+    <option>AA</option><option>BB</option><option>CC</option>
+    <option>DD</option><option>EE</option><option>FF</option>
+  </optgroup>
+
+  <optgroup label="Soshanguve West">
+    <option>GG</option><option>HH</option><option>JJ</option>
+  </optgroup>
+
+</select>
+
+
+<label>Incident Type</label>
+<select id="type">
+<option>Robbery</option>
+<option>Suspicious Vehicle</option>
+<option>Cable Theft</option>
+<option>Illegal Activity</option>
+</select>
+
+<label>Severity</label>
+<select id="severity">
+<option value="high">High – Immediate danger</option>
+<option value="medium">Medium – Be alert</option>
+<option value="low">Low – Awareness only</option>
+</select>
+
+<label>Description</label>
+<textarea id="desc"></textarea>
+
+<input type="file" id="image">
+
+<button onclick="submit()">Submit Anonymously</button>
+</div>
+
+<div class="card" id="emergency">
+<h3>🚨 Emergency Actions</h3>
+<div class="grid">
+<button onclick="alert('Police: 10111')">Police</button>
+<button onclick="alert('Ambulance: 10177')">Ambulance</button>
+<button onclick="panic()">Silent Panic</button>
+</div>
+</div>
+
+<div class="card" id="alerts">
+<h3>📢 Community Alerts</h3>
+<button class="secondary" onclick="toggleLowData()">Low-Data Mode</button>
+<div id="feed"></div>
+</div>
+
+<div class="card" id="insights">
+<h3>📊 Community Insights</h3>
+
+<p class="small">
+Insights are generated from anonymous, section-based reports only.
+No personal data, GPS locations, or addresses are used.
+</p>
+
+<h4>📈 Incident Statistics</h4>
+<div id="stats">
+<p class="small">No reports submitted yet. Statistics will appear here.</p>
+</div>
+
+<h4>🗺 Section Activity Heatmap</h4>
+<p class="small">
+Darker sections indicate higher reported activity. This does not pinpoint homes.
+</p>
+<div id="heatmap">
+<p class="small">Heatmap will update as reports are submitted.</p>
+</div>
+</div>
+
+
+<div class="card" id="about">
+<h3>ℹ About This Platform</h3>
+
+<p>
+The Soshanguve Community Crime Alert platform is a privacy-first, community-driven
+safety system designed to help residents share crime-related information without fear
+of retaliation or exposure.
+</p>
+
+<h4>🔒 Privacy by Design</h4>
+<ul>
+<li>No GPS tracking or precise locations</li>
+<li>No names, phone numbers, or personal profiles</li>
+<li>Reports are linked only to general sections (blocks)</li>
+</ul>
+
+<h4>⚖ Ethical Reporting</h4>
+<ul>
+<li>Focuses on awareness, not accusation</li>
+<li>Discourages vigilantism and harassment</li>
+<li>Includes moderation and reporting safeguards</li>
+</ul>
+
+<h4>🤝 Community Impact</h4>
+<ul>
+<li>Improves shared awareness of local risks</li>
+<li>Supports faster community response</li>
+<li>Encourages cooperation without exposing individuals</li>
+</ul>
+</div>
+
+
+</div>
+
+<script>
+let lowData = false;
+
+function submit(){
+    if(!ethics.checked){
+        alert("Accept disclaimer");
+        return;
+    }
+
+    const report = {
+        section: section.value,
+        type: type.value,
+        severity: severity.value,
+        desc: desc.value,
+        image: image.files[0] ? URL.createObjectURL(image.files[0]) : null,
+        status: "🟡 Unverified",
+        time: new Date().toLocaleString()
+    };
+
+    const data = JSON.parse(localStorage.getItem("reports")) || [];
+    data.unshift(report);
+    localStorage.setItem("reports", JSON.stringify(data));
+
+    desc.value = "";
+    image.value = "";
+    render();
+}
+
+function panic(){
+    const data = JSON.parse(localStorage.getItem("reports")) || [];
+    data.unshift({
+        section: "Your Section",
+        type: "🚨 PANIC ALERT",
+        severity: "high",
+        desc: "Emergency reported anonymously",
+        status: "🔴 Active",
+        time: new Date().toLocaleTimeString()
+    });
+    localStorage.setItem("reports", JSON.stringify(data));
+    render();
+}
+
+function toggleLowData(){
+    lowData = !lowData;
+    render();
+}
+
+function render(){
+    const feed = document.getElementById("feed");
+    const stats = document.getElementById("stats");
+    const heat = document.getElementById("heatmap");
+
+    feed.innerHTML = "";
+    stats.innerHTML = "";
+    heat.innerHTML = "";
+
+    const data = JSON.parse(localStorage.getItem("reports")) || [];
+    const count = {};
+
+    data.forEach(r => {
+        count[r.section] = (count[r.section] || 0) + 1;
+
+        const d = document.createElement("div");
+        d.className = `card alert-${r.severity}`;
+        d.innerHTML = `
+            <b>${r.type}</b> (${r.section})<br>
+            <span class="small">${r.time} • ${r.status}</span>
+            <p>${r.desc}</p>
+        `;
+
+        if(r.image && !lowData){
+            const i = document.createElement("img");
+            i.src = r.image;
+            i.className = "blur";
+            i.onclick = () => i.classList.toggle("blur");
+            d.appendChild(i);
+        }
+
+        feed.appendChild(d);
+    });
+
+    for(let s in count){
+        stats.innerHTML += `<p>${s}: ${count[s]} reports</p>`;
+        heat.innerHTML += `<div style="padding:5px;background:rgba(179,0,0,${Math.min(count[s]/5,1)})">${s}</div>`;
+    }
+}
+
+render();
+</script>
+
+</body>
+</html>

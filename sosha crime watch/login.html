@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soshanguve Crime Alert | Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #b30000;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scene {
+    width: 340px;
+    height: 420px;
+    perspective: 1000px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.card.flip {
+    transform: rotateY(180deg);
+}
+
+.side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #b30000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #555;
+}
+
+.link {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #b30000;
+    cursor: pointer;
+}
+
+.small {
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+<div class="card" id="card">
+
+<!-- LOGIN -->
+<div class="side front">
+    <h2>🔐 Login</h2>
+    <p>For moderators & administrators</p>
+
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div class="link" onclick="flip()">Create an account</div>
+
+    <p class="small">Community members do not need an account</p>
+
+    <button class="secondary" onclick="guest()">Continue as Guest</button>
+</div>
+
+<!-- SIGN UP -->
+<div class="side back">
+    <h2>📝 Sign Up</h2>
+    <p>Requests are reviewed before approval</p>
+
+    <input type="text" id="signupUser" placeholder="Username">
+    <input type="password" id="signupPass" placeholder="Password">
+    <input type="password" id="signupConfirm" placeholder="Confirm Password">
+
+    <button onclick="signup()">Submit Request</button>
+
+    <div class="link" onclick="flip()">Already have an account?</div>
+
+    <p class="small">
+        Sign-ups are for trusted community moderators only
+    </p>
+</div>
+
+</div>
+</div>
+
+<script>
+function flip() {
+    document.getElementById("card").classList.toggle("flip");
+}
+
+function login() {
+    const user = loginUser.value;
+    const pass = loginPass.value;
+
+    // Demo credentials (prototype)
+    if (user === "admin" && pass === "admin123") {
+        localStorage.setItem("auth", "admin");
+        location.href = "index.html";
+    } 
+    else if (user === "moderator" && pass === "1234") {
+        localStorage.setItem("auth", "moderator");
+        location.href = "index.html";
+    } 
+    else {
+        alert("Invalid login details");
+    }
+}
+
+function signup() {
+    if (signupPass.value !== signupConfirm.value) {
+        alert("Passwords do not match");
+        return;
+    }
+    alert("Sign-up request submitted for review");
+    flip();
+}
+
+function guest() {
+    localStorage.setItem("auth", "guest");
+    location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

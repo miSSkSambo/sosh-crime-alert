@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crime Statistics</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2;}
+
+header{
+background:#b30000;
+color:white;
+padding:18px;
+}
+
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+padding:20px;
+}
+
+canvas{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<header>Crime Statistics</header>
+
+<div class="container">
+<canvas id="typeChart"></canvas>
+<canvas id="severityChart"></canvas>
+</div>
+
+<script>
+new Chart(typeChart,{
+type:'doughnut',
+data:{
+labels:['Robbery','Burglary','Illegal','Vehicle'],
+datasets:[{
+data:[1,1,1,1],
+backgroundColor:['red','purple','blue','orange']
+}]
+}
+});
+
+new Chart(severityChart,{
+type:'bar',
+data:{
+labels:['Block FF','Block GG','Block HH'],
+datasets:[{
+data:[5,4,3],
+backgroundColor:'#b30000'
+}]
+}
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Incident</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#f2f2f2; }
+
+header {
+    background:#b30000;
+    color:white;
+    padding:18px;
+    font-size:20px;
+}
+
+.container {
+    max-width:800px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+.disclaimer {
+    background:#fff4e5;
+    border:1px solid #ffc107;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+input, select, textarea {
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+textarea { resize:none; height:100px; }
+
+button {
+    background:#b30000;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>Report Incident</header>
+
+<div class="container">
+
+<div class="disclaimer">
+<strong>Important Disclaimer</strong><br>
+This platform is for awareness only. Do not name individuals without evidence.
+<br><br>
+<input type="checkbox" id="agree"> I accept this disclaimer
+</div>
+
+<label>Incident Type</label>
+<select>
+<option>Robbery</option>
+<option>Suspicious Vehicle</option>
+<option>Cable Theft</option>
+<option>Illegal Activity</option>
+</select>
+
+<label>Section / Block</label>
+<select>
+<option>Block FF</option>
+<option>Block GG</option>
+<option>Block HH</option>
+<option>Ext 1</option>
+</select>
+
+<label>Severity</label>
+<select>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<label>Description</label>
+<textarea placeholder="Describe what happened..."></textarea>
+
+<button onclick="submitReport()">Submit Report</button>
+
+</div>
+
+<script>
+if(!localStorage.getItem("auth")){
+    location.href="login.html";
+}
+
+function submitReport(){
+    if(!agree.checked){
+        alert("You must accept disclaimer");
+        return;
+    }
+    alert("Report submitted successfully");
+    location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>
